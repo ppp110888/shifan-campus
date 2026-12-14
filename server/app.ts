@@ -68,7 +68,7 @@ app.post('/api/notices/:id/manage', async c => {
     .bind(item.id).first<{ note: string }>() : null
   return c.json({ status: item.status, note: claim?.note ?? null })
 })
-app.patch('/api/notices/:id/manage', async c => {
+app.post('/api/notices/:id/transition', async c => {
   const body = transitionSchema.safeParse(await c.req.json<unknown>().catch(() => null))
   if (!body.success) return c.json(badInput, 400)
   const result = await c.env.DB.prepare("UPDATE notices SET status = ? WHERE id = ? AND owner_hash = ? AND status = 'pending'")

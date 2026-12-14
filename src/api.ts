@@ -23,5 +23,5 @@ export const api = {
   claim: (id: string, note: string) => request<{ status: Status }>(byId(id) + '/claims', 'POST', { note }),
   manage: (id: string, key: string) => request<{ status: Status; note: string | null }>(byId(id) + '/manage', 'POST', { key }),
   transition: (id: string, key: string, status: 'open' | 'returned') =>
-    request<{ status: Status }>(byId(id) + '/manage', 'PATCH', { key, status }),
+    request<{ status: Status }>(byId(id) + '/transition', 'POST', { key, status }),
 }

@@ -95,7 +95,7 @@ test('拒绝错误管理码，并发登记仅成功一次，重新开放后可�
   expect(detail.status).toBe('pending')
   expect(detail).not.toHaveProperty('note')
   expect(detail).not.toHaveProperty('owner_hash')
-  const reopened = await request.patch(path + '/manage', { data: { key, status: 'open' } })
+  const reopened = await request.post(path + '/transition', { data: { key, status: 'open' } })
   expect(reopened.status()).toBe(200)
   expect((await claim()).status()).toBe(201)
 })

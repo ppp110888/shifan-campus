@@ -26,6 +26,10 @@ npm run test:e2e
 
 ## 部署到魔搭 Docker 创空间
 
+公开应用 https://ppp110888-shifan-campus.ms.show
+
+魔搭项目页 https://www.modelscope.cn/studios/ppp110888/shifan-campus
+
 选择 Docker SDK 和基础 CPU 规格。项目镜像通过 7860 端口提供页面和接口，运行时把 SQLite 文件写入魔搭持久卷 /mnt/workspace。初始化会按顺序执行尚未应用的迁移。
 
 本地容器验证可以复用同一个 Docker 数据卷。
