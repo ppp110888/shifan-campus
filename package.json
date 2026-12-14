@@ -10,10 +10,12 @@
     "db:init": "wrangler d1 migrations apply DB --local",
     "test:coverage": "vitest run --coverage",
     "deploy": "wrangler deploy",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "start": "node server/node.ts"
   },
   "type": "module",
   "dependencies": {
+    "@hono/node-server": "^2.1.11",
     "hono": "^5.0.2",
     "lucide-vue-next": "^1.0.0",
     "react": "^19.3.1",

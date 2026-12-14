@@ -1,0 +1,11 @@
+node_modules
+.git
+.github
+.qa
+.wrangler
+data
+dist
+coverage
+test-results
+docs
+.env*

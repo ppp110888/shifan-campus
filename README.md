@@ -24,6 +24,19 @@ npm run test:e2e
 
 组件测试以 src/components 下的八个 Vue 或 React 组件为分母。端到端测试会向本地数据库写入演示记录。测试使用独立的模拟浏览器访客，覆盖发布、搜索、认领、管理码和归还流程。API 用例覆盖并发认领和重新开放登记。
 
+## 部署到魔搭 Docker 创空间
+
+选择 Docker SDK 和基础 CPU 规格。项目镜像通过 7860 端口提供页面和接口，运行时把 SQLite 文件写入魔搭持久卷 /mnt/workspace。初始化会按顺序执行尚未应用的迁移。
+
+本地容器验证可以复用同一个 Docker 数据卷。
+
+```sh
+docker build -t shifan-campus .
+docker run --rm -p 7860:7860 -v shifan-data:/mnt/workspace shifan-campus
+```
+
+检查 /api/health、公告筛选、发布和认领。重启后以同一数据卷启动，核对刚写入的公告和状态。免费 CPU 实例空闲后休眠，由下一次访问唤醒。
+
 ## 部署到 Cloudflare
 
 1. 登录 Wrangler，并在自己的账户创建 D1 数据库 shifan-campus。
